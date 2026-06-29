@@ -1,6 +1,9 @@
 import { useMemo, useState, type ReactNode } from "react";
 import {
   candidate,
+  deliverables,
+  docLinks,
+  jdMatches,
   launchPlan,
   metrics,
   productStats,
@@ -152,6 +155,7 @@ function App() {
         </a>
         <nav aria-label="作品集导航">
           <a href="#fit">岗位匹配</a>
+          <a href="#materials">投递包</a>
           <a href="#prototype">交互原型</a>
           <a href="#prd">PRD</a>
           <a href="#ops">运营方案</a>
@@ -173,7 +177,10 @@ function App() {
             <a className="primary-button" href="#prototype">
               查看可点击原型
             </a>
-            <a className="secondary-button" href="./docs/PRD.md">
+            <a className="secondary-button" href="#materials">
+              投递材料包
+            </a>
+            <a className="secondary-button" href={docLinks.prd} target="_blank" rel="noreferrer">
               阅读 PRD 文档
             </a>
           </div>
@@ -201,6 +208,21 @@ function App() {
         </div>
       </section>
 
+      <section className="decision-strip" aria-label="招聘方快速判断">
+        <div>
+          <strong>招聘方 30 秒判断</strong>
+          <span>法律背景 + AI 工具链 + 产品原型 + 运营指标，一页内能看到岗位要求的完整证据。</span>
+        </div>
+        <div>
+          <strong>最该先看</strong>
+          <span>可点击原型、PRD、岗位匹配说明、面试话术包。</span>
+        </div>
+        <div>
+          <strong>投递定位</strong>
+          <span>不是泛内容运营，定位为法律 AI 产品运营 / 大模型应用产品助理。</span>
+        </div>
+      </section>
+
       <section className="fit-band" id="fit">
         <SectionTitle
           eyebrow="Position Match"
@@ -216,6 +238,45 @@ function App() {
               <h3>{item.label}</h3>
               <p>{item.proof}</p>
             </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="jd-match" aria-label="岗位要求逐条匹配">
+        <SectionTitle
+          eyebrow="JD Evidence"
+          title="把岗位要求逐条转成证据"
+          body="这块专门给 HR、产品负责人和面试官快速扫读：每条岗位要求都对应到页面、文档或交互原型中的可验证材料。"
+        />
+        <div className="jd-table">
+          {jdMatches.map((item, index) => (
+            <article className="jd-row" key={item.requirement}>
+              <span className="jd-index">{index + 1}</span>
+              <div>
+                <strong>{item.requirement}</strong>
+                <p>{item.evidence}</p>
+              </div>
+              <span className="jd-proof">{item.proof}</span>
+              <span className="jd-strength">{item.strength}</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="materials" id="materials">
+        <SectionTitle
+          eyebrow="Application Pack"
+          title="投递材料包"
+          body="把面试官可能追问的材料提前准备好：产品方案、Axure 原型、岗位匹配和口头表达都能直接打开。"
+        />
+        <div className="materials-grid">
+          {deliverables.map((item) => (
+            <a className="material-card" href={item.href} target="_blank" rel="noreferrer" key={item.title}>
+              <Icon name="file" />
+              <strong>{item.title}</strong>
+              <span>{item.desc}</span>
+              <em>{item.cta}</em>
+            </a>
           ))}
         </div>
       </section>

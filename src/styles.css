@@ -251,7 +251,10 @@ nav a:hover,
   object-fit: cover;
 }
 
+.decision-strip,
 .fit-band,
+.jd-match,
+.materials,
 .case-overview,
 .prototype,
 .metrics,
@@ -260,6 +263,42 @@ nav a:hover,
   max-width: var(--max);
   margin: 0 auto;
   padding: 74px clamp(20px, 4vw, 28px);
+}
+
+.decision-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  padding-top: 0;
+  padding-bottom: 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.decision-strip div {
+  min-height: 118px;
+  padding: 24px;
+  background: #fff;
+}
+
+.decision-strip strong,
+.decision-strip span {
+  display: block;
+}
+
+.decision-strip strong {
+  color: var(--ink-strong);
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.decision-strip span {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
 }
 
 .section-title {
@@ -299,6 +338,7 @@ nav a:hover,
 }
 
 .fit-card,
+.material-card,
 .metric-card,
 .source-card {
   background: #fff;
@@ -331,12 +371,128 @@ nav a:hover,
 }
 
 .fit-card p,
+.material-card span,
 .metric-card p,
 .source-card span,
 .workflow-step p,
 .launch-timeline p {
   color: var(--muted);
   line-height: 1.65;
+}
+
+.jd-match,
+.materials {
+  padding-top: 28px;
+}
+
+.jd-table {
+  display: grid;
+  gap: 8px;
+}
+
+.jd-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 180px 86px;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.jd-index {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--teal-strong);
+  background: var(--surface);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.jd-row strong {
+  display: block;
+  color: var(--ink-strong);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.jd-row p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.jd-proof,
+.jd-strength {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.jd-proof {
+  color: var(--navy);
+  background: #f5f8f8;
+  border: 1px solid var(--line);
+}
+
+.jd-strength {
+  color: var(--teal-strong);
+  background: var(--surface);
+}
+
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.material-card {
+  display: grid;
+  min-height: 220px;
+  padding: 22px;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.material-card:hover {
+  transform: translateY(-2px);
+  border-color: #8bcac8;
+}
+
+.material-card .icon {
+  color: var(--teal-strong);
+}
+
+.material-card strong {
+  margin-top: 18px;
+  color: var(--ink-strong);
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.material-card span {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.material-card em {
+  align-self: end;
+  margin-top: 18px;
+  color: var(--teal-strong);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 900;
 }
 
 .case-overview {
@@ -978,8 +1134,22 @@ address a {
 
   .fit-grid,
   .metrics-grid,
+  .materials-grid,
   .source-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .decision-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .jd-row {
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+
+  .jd-proof,
+  .jd-strength {
+    grid-column: 2;
   }
 
   .app-shell {
@@ -1028,8 +1198,10 @@ address a {
   }
 
   .identity-strip,
+  .decision-strip,
   .fit-grid,
   .metrics-grid,
+  .materials-grid,
   .source-grid,
   .launch-timeline,
   .stats-panel {

@@ -43,6 +43,8 @@ try {
   const requiredText = [
     "法律 AI 合同审查助手",
     "直接对齐岗位要求",
+    "把岗位要求逐条转成证据",
+    "投递材料包",
     "可点击交互原型",
     "运营落地与指标设计",
     "30 秒投递摘要",
@@ -53,6 +55,13 @@ try {
     if (count === 0) {
       throw new Error(`Missing required text: ${text}`);
     }
+  }
+
+  const materialLinks = await desktop.locator(".material-card").evaluateAll((items) =>
+    items.map((item) => (item instanceof HTMLAnchorElement ? item.href : "")),
+  );
+  if (materialLinks.length !== 4 || materialLinks.some((href) => !href.includes("github.com/ganlin770/legal-ai-product-portfolio/blob/main/docs/"))) {
+    throw new Error(`Unexpected material links: ${materialLinks.join(", ")}`);
   }
 
   await desktop.screenshot({ path: path.join(artifactDir, "desktop-home.png"), fullPage: true });

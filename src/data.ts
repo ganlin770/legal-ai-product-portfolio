@@ -9,6 +9,13 @@ export const candidate = {
   availability: "杭州 / 深圳 / 远程 · 月内到岗",
 };
 
+export const docLinks = {
+  prd: "https://github.com/ganlin770/legal-ai-product-portfolio/blob/main/docs/PRD.md",
+  axure: "https://github.com/ganlin770/legal-ai-product-portfolio/blob/main/docs/AXURE_PROTOTYPE.md",
+  alignment: "https://github.com/ganlin770/legal-ai-product-portfolio/blob/main/docs/RESUME_ALIGNMENT.md",
+  interview: "https://github.com/ganlin770/legal-ai-product-portfolio/blob/main/docs/INTERVIEW_PITCH.md",
+};
+
 export const roleFit = [
   {
     label: "法律背景",
@@ -25,6 +32,72 @@ export const roleFit = [
   {
     label: "运营闭环",
     proof: "长期运营多平台内容矩阵，跑通过选题、生产、分发、复盘、咨询转化链路。",
+  },
+];
+
+export const jdMatches = [
+  {
+    requirement: "熟悉大模型技术或法律 AI 应用场景",
+    evidence: "用 RAG、Tool Calling、多 Agent、引用证据和人工复核设计合同审查助手。",
+    proof: "页面原型 + PRD 第 4-9 节",
+    strength: "强匹配",
+  },
+  {
+    requirement: "熟悉法律行业基本流程、术语及用户需求",
+    evidence: "围绕合同条款、违约责任、不可抗力、知识产权、保密和审查报告组织产品流程。",
+    proof: "风险条款、合同原文高亮、证据来源",
+    strength: "强匹配",
+  },
+  {
+    requirement: "能把法律专业需求拆解为可落地产品方案",
+    evidence: "把上传、抽取、风险分级、引用、复核、报告、知识沉淀拆成完整工作流。",
+    proof: "功能优先级 + 上线计划",
+    strength: "强匹配",
+  },
+  {
+    requirement: "需求文档编写能力",
+    evidence: "交付完整 PRD，包含目标用户、MVP 范围、非目标、指标和风险边界。",
+    proof: "docs/PRD.md",
+    strength: "已交付",
+  },
+  {
+    requirement: "Axure 原型与交互设计",
+    evidence: "用 Web 实现 Axure 式动态面板、选中态、风险详情联动和流程状态。",
+    proof: "docs/AXURE_PROTOTYPE.md",
+    strength: "已交付",
+  },
+  {
+    requirement: "沟通协作与主动学习",
+    evidence: "设计法务、算法、产品、运营共同参与的人工复核和内测反馈闭环。",
+    proof: "运营指标 + 团队管理原型",
+    strength: "可说明",
+  },
+];
+
+export const deliverables = [
+  {
+    title: "PRD 产品需求文档",
+    desc: "目标用户、MVP、功能优先级、指标、风险边界和上线节奏。",
+    href: docLinks.prd,
+    cta: "打开 PRD",
+  },
+  {
+    title: "Axure 原型说明",
+    desc: "页面地图、动态面板、状态切换、异常流程和面试讲解重点。",
+    href: docLinks.axure,
+    cta: "看原型说明",
+  },
+  {
+    title: "岗位匹配说明",
+    desc: "逐条对应目标 JD，含简历摘要、BOSS 打招呼话术和自我介绍。",
+    href: docLinks.alignment,
+    cta: "看匹配表",
+  },
+  {
+    title: "面试话术包",
+    desc: "30 秒/2 分钟介绍、法律 AI 风险、上线推进和差异化回答。",
+    href: docLinks.interview,
+    cta: "看面试话术",
   },
 ];
 
