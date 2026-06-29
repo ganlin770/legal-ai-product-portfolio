@@ -1,0 +1,27 @@
+{
+  "name": "legal-ai-product-portfolio",
+  "private": false,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Resume-ready portfolio for a Legal AI Product Operations role, including PRD, Axure-style prototype, and product launch plan.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "lint": "tsc -b --pretty false",
+    "qa:screenshot": "node scripts/qa-screenshot.mjs",
+    "qa": "npm run build && npm run qa:screenshot"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "playwright": "^1.53.0",
+    "typescript": "^5.8.0",
+    "vite": "^7.0.0"
+  }
+}
