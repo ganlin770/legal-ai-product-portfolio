@@ -34,7 +34,7 @@
 
 ## 剩余工作
 
-- [ ] 初始化 Git 仓库。
-- [ ] 提交最小干净 diff。
-- [ ] 创建 GitHub 远程仓库并上传。
-- [ ] 启用或确认 GitHub Pages 部署状态。
+- [x] 初始化 Git 仓库。
+- [x] 提交最小干净 diff。
+- [x] 创建 GitHub 远程仓库并上传。
+- [x] 启用并确认 GitHub Pages 部署状态。

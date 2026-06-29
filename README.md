@@ -12,10 +12,16 @@
 
 ## 在线预览
 
-GitHub Pages 部署后访问：
+GitHub Pages：
 
 ```text
 https://ganlin770.github.io/legal-ai-product-portfolio/
+```
+
+GitHub 仓库：
+
+```text
+https://github.com/ganlin770/legal-ai-product-portfolio
 ```
 
 ## 本地运行
